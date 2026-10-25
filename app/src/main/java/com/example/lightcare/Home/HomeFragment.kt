@@ -6,16 +6,33 @@ import android.view.View
 import android.widget.ImageButton
 import androidx.appcompat.app.AlertDialog
 import androidx.fragment.app.Fragment
+import com.example.lightcare.BuatLaporanActivity
 import com.example.lightcare.LoginActivity
 import com.example.lightcare.R
+import android.widget.TextView
 
 class HomeFragment : Fragment(R.layout.fragment_home) {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
+        val txtUsername = view.findViewById<TextView>(R.id.txtUsername)
+
+        val sharedPref = requireActivity()
+            .getSharedPreferences("user_pref", android.content.Context.MODE_PRIVATE)
+
+        val username = sharedPref.getString("username", "User") ?: "User"
+
+        txtUsername.text = "Hello, $username! ✨"
+
         // Tombol Logout
         val btnLogout = view.findViewById<ImageButton>(R.id.btnLogout)
+
+        view.findViewById<View>(R.id.btnBuatLaporan).setOnClickListener {
+            startActivity(
+                Intent(requireContext(), BuatLaporanActivity::class.java)
+            )
+        }
 
         btnLogout.setOnClickListener {
             AlertDialog.Builder(requireContext())
