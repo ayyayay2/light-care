@@ -11,7 +11,6 @@ class SplashScreenActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_splash_screen)
 
-        // Cek status login yang tersimpan
         val sharedPref = getSharedPreferences(
             "user_pref",
             MODE_PRIVATE
@@ -19,14 +18,14 @@ class SplashScreenActivity : AppCompatActivity() {
 
         val isLogin = sharedPref.getBoolean("isLogin", false)
 
-        // Jika sudah login, langsung ke halaman utama
+        // Jika sudah login, masuk ke dashboard dengan bottom navigation
         if (isLogin) {
-            startActivity(Intent(this, MainActivity::class.java))
+            startActivity(Intent(this, BaseActivity::class.java))
             finish()
             return
         }
 
-        // Jika belum login, tunggu tombol Mulai ditekan
+        // Jika belum login, tombol Mulai menuju LoginActivity
         val btnMulai = findViewById<Button>(R.id.btnMulai)
 
         btnMulai.setOnClickListener {

@@ -52,7 +52,7 @@ class LoginActivity : AppCompatActivity() {
                 ).show()
 
                 // Berpindah ke halaman utama
-                val intent = Intent(this, MainActivity::class.java)
+                val intent = Intent(this, BaseActivity::class.java)
                 startActivity(intent)
                 finish()
 
