@@ -2,8 +2,10 @@ package com.example.lightcare
 
 import android.content.Intent
 import android.os.Bundle
-import android.widget.Button
 import androidx.appcompat.app.AppCompatActivity
+import androidx.lifecycle.lifecycleScope
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 
 class SplashScreenActivity : AppCompatActivity() {
 
@@ -11,25 +13,28 @@ class SplashScreenActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_splash_screen)
 
-        val sharedPref = getSharedPreferences(
-            "user_pref",
-            MODE_PRIVATE
-        )
-
+        // Cek status login
+        val sharedPref = getSharedPreferences("user_pref", MODE_PRIVATE)
         val isLogin = sharedPref.getBoolean("isLogin", false)
 
-        // Jika sudah login, masuk ke dashboard dengan bottom navigation
         if (isLogin) {
+            // Jika sudah login, langsung ke dashboard
             startActivity(Intent(this, BaseActivity::class.java))
             finish()
             return
         }
 
-        // Jika belum login, tombol Mulai menuju LoginActivity
-        val btnMulai = findViewById<Button>(R.id.btnMulai)
+        // Jika belum login, tampilkan splash selama 2 detik
+        lifecycleScope.launch {
+            delay(2000)
 
-        btnMulai.setOnClickListener {
-            startActivity(Intent(this, LoginActivity::class.java))
+            val intent = Intent(
+                this@SplashScreenActivity,
+                TutorialScreenActivity::class.java
+            )
+
+            startActivity(intent)
+            finish()
         }
     }
 }

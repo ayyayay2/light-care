@@ -14,9 +14,12 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
 import com.example.lightcare.R
+import com.example.lightcare.databinding.FragmentReportsBinding
 import org.json.JSONArray
 
 class ReportsFragment : Fragment() {
+    private var _binding: FragmentReportsBinding? = null
+    private val binding get() = _binding!!
 
     private data class Report(
         val title: String,
@@ -68,11 +71,8 @@ class ReportsFragment : Fragment() {
         container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View {
-        return inflater.inflate(
-            R.layout.fragment_reports,
-            container,
-            false
-        )
+        _binding = FragmentReportsBinding.inflate(inflater, container, false)
+        return binding.root
     }
 
     override fun onViewCreated(
@@ -91,23 +91,13 @@ class ReportsFragment : Fragment() {
 
         recyclerReports.adapter = reportAdapter
 
-        view.findViewById<Button>(R.id.btnAll)
-            .setOnClickListener {
-                currentFilter = "Semua"
-                filterReports(currentFilter)
+        binding.chipGroupFilter.setOnCheckedStateChangeListener { _, checkedIds ->
+            when (checkedIds.firstOrNull()) {
+                R.id.chipAll -> filterReports("Semua")
+                R.id.chipProcessing -> filterReports("Diproses")
+                R.id.chipCompleted -> filterReports("Selesai")
             }
-
-        view.findViewById<Button>(R.id.btnProcessing)
-            .setOnClickListener {
-                currentFilter = "Diproses"
-                filterReports(currentFilter)
-            }
-
-        view.findViewById<Button>(R.id.btnCompleted)
-            .setOnClickListener {
-                currentFilter = "Selesai"
-                filterReports(currentFilter)
-            }
+        }
 
         view.findViewById<ImageView>(R.id.btnBack)
             .setOnClickListener {
@@ -265,5 +255,10 @@ class ReportsFragment : Fragment() {
             items = newItems
             notifyDataSetChanged()
         }
+
+    }
+    override fun onDestroyView() {
+        super.onDestroyView()
+        _binding = null
     }
 }
