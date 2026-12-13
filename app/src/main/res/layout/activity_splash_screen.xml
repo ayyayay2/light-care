@@ -9,7 +9,7 @@
     android:background="#4457B0"
     tools:context=".SplashScreenActivity">
 
-    <!-- Background ilustrasi LightCare -->
+    <!-- Background ilustrasi CityCare -->
     <ImageView
         android:id="@+id/imageView"
         android:layout_width="0dp"
@@ -22,14 +22,14 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
 
-    <!-- Logo lampu jalan -->
+    <!-- Logo -->
     <ImageView
         android:id="@+id/imageView3"
         android:layout_width="230dp"
         android:layout_height="230dp"
         android:layout_marginTop="120dp"
         android:scaleType="fitCenter"
-        android:contentDescription="Logo LightCare"
+        android:contentDescription="Logo CityCare"
         android:src="@drawable/logo"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -42,33 +42,27 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="4dp"
         android:fontFamily="@font/mochiy"
-        android:text="LightCare"
+        android:text="CityCare"
         android:textColor="@android:color/white"
-        android:textSize="30sp"
+        android:textSize="32sp"
         android:gravity="center"
         app:layout_constraintTop_toBottomOf="@id/imageView3"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
 
-    <!-- Tagline: blok di tengah, teks rata kiri -->
-
-    <!-- Tombol Mulai -->
-
+    <!-- Tagline -->
     <TextView
         android:id="@+id/textView2"
-        android:layout_width="210dp"
+        android:layout_width="230dp"
         android:layout_height="wrap_content"
         android:layout_marginTop="8dp"
         android:fontFamily="@font/fredoka"
-        android:gravity="start"
-        android:text="Jalan lebih terang,\nkehidupan lebih aman."
-        android:textAlignment="viewStart"
+        android:gravity="center"
+        android:text="Fasilitas kota lebih baik,\nkehidupan warga lebih aman."
         android:textColor="@android:color/white"
-        android:textSize="12sp"
+        android:textSize="13sp"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.731"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/textView" />
-
 
 </androidx.constraintlayout.widget.ConstraintLayout>

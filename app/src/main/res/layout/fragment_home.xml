@@ -24,7 +24,7 @@
             android:id="@+id/toolbar"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:minHeight="100dp"
+            android:minHeight="90dp"
             android:paddingStart="20dp"
             android:paddingEnd="20dp"
             app:contentInsetStartWithNavigation="0dp">
@@ -50,7 +50,7 @@
                         android:fontFamily="@font/fredoka"
                         android:text="Hello, User! ✨"
                         android:textColor="#202B5B"
-                        android:textSize="23sp"
+                        android:textSize="22sp"
                         android:textStyle="bold" />
 
                     <TextView
@@ -58,7 +58,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
                         android:fontFamily="@font/mochiy"
-                        android:text="Mari bersama mewujudkan kota yang lebih terang dan aman."
+                        android:text="Mari bersama mewujudkan kota Pekanbaru yang lebih baik dan aman."
                         android:textColor="#6F7390"
                         android:textSize="10sp" />
 
@@ -122,7 +122,7 @@
             <View
                 android:layout_width="match_parent"
                 android:layout_height="1dp"
-                android:layout_marginBottom="18dp"
+                android:layout_marginBottom="14dp"
                 android:background="#E4E6F0" />
 
             <!-- RINGKASAN -->
@@ -131,9 +131,9 @@
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="12dp"
                 android:fontFamily="@font/fredoka"
-                android:text="Ringkasan Kondisi"
+                android:text="Ringkasan Fasilitas Kota"
                 android:textColor="#202B5B"
-                android:textSize="19sp"
+                android:textSize="18sp"
                 android:textStyle="bold" />
 
             <LinearLayout
@@ -151,10 +151,10 @@
                     android:orientation="horizontal"
                     android:weightSum="2">
 
-                    <!-- LAMPU RUSAK -->
+                    <!-- PJU BERMASALAH -->
                     <LinearLayout
                         android:layout_width="0dp"
-                        android:layout_height="104dp"
+                        android:layout_height="96dp"
                         android:layout_margin="4dp"
                         android:layout_weight="1"
                         android:background="#FFF0F0"
@@ -166,27 +166,27 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:fontFamily="@font/fredoka"
-                            android:text="Lampu Rusak"
+                            android:text="Lampu PJU"
                             android:textColor="#D94C4C"
-                            android:textSize="13sp" />
+                            android:textSize="12sp" />
 
                         <TextView
                             android:id="@+id/txtLampuRusak"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="5dp"
+                            android:layout_marginTop="4dp"
                             android:fontFamily="@font/fredoka"
                             android:text="8"
                             android:textColor="#D94C4C"
-                            android:textSize="28sp"
+                            android:textSize="26sp"
                             android:textStyle="bold" />
 
                     </LinearLayout>
 
-                    <!-- KURANG TERANG -->
+                    <!-- JALAN BERLUBANG -->
                     <LinearLayout
                         android:layout_width="0dp"
-                        android:layout_height="104dp"
+                        android:layout_height="96dp"
                         android:layout_margin="4dp"
                         android:layout_weight="1"
                         android:background="#FFF6E8"
@@ -198,19 +198,19 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:fontFamily="@font/fredoka"
-                            android:text="Kurang Terang"
+                            android:text="Jalan Berlubang"
                             android:textColor="#D99522"
-                            android:textSize="13sp" />
+                            android:textSize="12sp" />
 
                         <TextView
-                            android:id="@+id/txtKurangTerang"
+                            android:id="@+id/txtJalanBerlubang"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="5dp"
+                            android:layout_marginTop="4dp"
                             android:fontFamily="@font/fredoka"
                             android:text="12"
                             android:textColor="#D99522"
-                            android:textSize="28sp"
+                            android:textSize="26sp"
                             android:textStyle="bold" />
 
                     </LinearLayout>
@@ -224,10 +224,10 @@
                     android:orientation="horizontal"
                     android:weightSum="2">
 
-                    <!-- TIDAK TERSEDIA -->
+                    <!-- RAMBU & DRAINASE -->
                     <LinearLayout
                         android:layout_width="0dp"
-                        android:layout_height="104dp"
+                        android:layout_height="96dp"
                         android:layout_margin="4dp"
                         android:layout_weight="1"
                         android:background="#F1EEFF"
@@ -239,19 +239,19 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:fontFamily="@font/fredoka"
-                            android:text="Tidak Tersedia"
+                            android:text="Rambu &amp; Drainase"
                             android:textColor="#7862C7"
-                            android:textSize="13sp" />
+                            android:textSize="12sp" />
 
                         <TextView
-                            android:id="@+id/txtTidakTersedia"
+                            android:id="@+id/txtRambuDrainase"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="5dp"
+                            android:layout_marginTop="4dp"
                             android:fontFamily="@font/fredoka"
                             android:text="5"
                             android:textColor="#7862C7"
-                            android:textSize="28sp"
+                            android:textSize="26sp"
                             android:textStyle="bold" />
 
                     </LinearLayout>
@@ -259,7 +259,7 @@
                     <!-- SELESAI -->
                     <LinearLayout
                         android:layout_width="0dp"
-                        android:layout_height="104dp"
+                        android:layout_height="96dp"
                         android:layout_margin="4dp"
                         android:layout_weight="1"
                         android:background="#EAF8EF"
@@ -273,17 +273,17 @@
                             android:fontFamily="@font/fredoka"
                             android:text="Selesai"
                             android:textColor="#31965C"
-                            android:textSize="13sp" />
+                            android:textSize="12sp" />
 
                         <TextView
                             android:id="@+id/txtSelesai"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="5dp"
+                            android:layout_marginTop="4dp"
                             android:fontFamily="@font/fredoka"
                             android:text="14"
                             android:textColor="#31965C"
-                            android:textSize="28sp"
+                            android:textSize="26sp"
                             android:textStyle="bold" />
 
                     </LinearLayout>
@@ -297,26 +297,27 @@
                 android:id="@+id/btnBuatLaporan"
                 android:layout_width="match_parent"
                 android:layout_height="52dp"
-                android:layout_marginTop="18dp"
+                android:layout_marginTop="16dp"
                 android:fontFamily="@font/fredoka"
-                android:text="+ Buat Laporan"
+                android:text="+ Buat Laporan CityCare"
                 android:textAllCaps="false"
                 android:textColor="#FFFFFF"
                 android:textSize="16sp"
                 app:backgroundTint="#4958B0"
                 app:cornerRadius="12dp"
                 app:elevation="2dp" />
+
             <!-- JUDUL LAYANAN -->
             <TextView
                 android:id="@+id/tvJudulLayanan"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="24dp"
+                android:layout_marginTop="20dp"
                 android:layout_marginBottom="8dp"
                 android:fontFamily="@font/fredoka"
-                android:text="Layanan LightCare"
+                android:text="Layanan CityCare"
                 android:textColor="#202B5B"
-                android:textSize="19sp"
+                android:textSize="18sp"
                 android:textStyle="bold" />
 
             <!-- GRID LAYOUT MENU -->
@@ -324,14 +325,15 @@
                 android:id="@+id/gridMenu"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:padding="4dp"
+                android:padding="2dp"
                 app:columnCount="3"
                 app:useDefaultMargins="true">
 
                 <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnGridBuatLaporan"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:minHeight="64dp"
+                    android:minHeight="56dp"
                     android:text="Buat Laporan"
                     android:textAllCaps="false"
                     android:textSize="11sp"
@@ -341,9 +343,10 @@
                     app:layout_gravity="fill_horizontal" />
 
                 <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnGridRiwayat"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:minHeight="64dp"
+                    android:minHeight="56dp"
                     android:text="Riwayat"
                     android:textAllCaps="false"
                     android:textSize="11sp"
@@ -353,9 +356,10 @@
                     app:layout_gravity="fill_horizontal" />
 
                 <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnGridStatistik"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:minHeight="64dp"
+                    android:minHeight="56dp"
                     android:text="Statistik"
                     android:textAllCaps="false"
                     android:textSize="11sp"
@@ -365,10 +369,11 @@
                     app:layout_gravity="fill_horizontal" />
 
                 <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnGridLokasi"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:minHeight="64dp"
-                    android:text="Lokasi"
+                    android:minHeight="56dp"
+                    android:text="Peta Lokasi"
                     android:textAllCaps="false"
                     android:textSize="11sp"
                     app:backgroundTint="#4958B0"
@@ -377,9 +382,10 @@
                     app:layout_gravity="fill_horizontal" />
 
                 <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnGridInformasi"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:minHeight="64dp"
+                    android:minHeight="56dp"
                     android:text="Informasi"
                     android:textAllCaps="false"
                     android:textSize="11sp"
@@ -389,9 +395,10 @@
                     app:layout_gravity="fill_horizontal" />
 
                 <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnGridBantuan"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:minHeight="64dp"
+                    android:minHeight="56dp"
                     android:text="Bantuan"
                     android:textAllCaps="false"
                     android:textSize="11sp"
@@ -400,23 +407,35 @@
                     app:layout_columnWeight="1"
                     app:layout_gravity="fill_horizontal" />
 
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnMonitoring"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:minHeight="56dp"
+                    android:text="Monitoring CityCare"
+                    android:textAllCaps="false"
+                    android:textSize="12sp"
+                    app:backgroundTint="#4958B0"
+                    app:cornerRadius="10dp"
+                    app:layout_columnSpan="3"
+                    app:layout_gravity="fill_horizontal" />
             </androidx.gridlayout.widget.GridLayout>
 
             <!-- JUDUL LAPORAN TERBARU -->
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="26dp"
-                android:layout_marginBottom="12dp">
+                android:layout_marginTop="20dp"
+                android:layout_marginBottom="10dp">
 
                 <TextView
                     android:id="@+id/txtJudulLaporan"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:fontFamily="@font/fredoka"
-                    android:text="Laporan Terbaru"
+                    android:text="Laporan Fasilitas Terbaru"
                     android:textColor="#202B5B"
-                    android:textSize="19sp"
+                    android:textSize="18sp"
                     android:textStyle="bold"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent"
@@ -455,10 +474,10 @@
                     android:paddingVertical="8dp">
 
                     <ImageView
-                        android:layout_width="78dp"
-                        android:layout_height="78dp"
+                        android:layout_width="70dp"
+                        android:layout_height="70dp"
                         android:background="#E9ECF8"
-                        android:contentDescription="Foto laporan lampu jalan"
+                        android:contentDescription="Foto laporan fasilitas"
                         android:scaleType="centerCrop"
                         android:src="@drawable/splash" />
 
@@ -473,27 +492,27 @@
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:fontFamily="@font/fredoka"
-                            android:text="Lampu Jalan Rusak"
+                            android:text="Jalan Berlubang Parah"
                             android:textColor="#202B5B"
-                            android:textSize="15sp"
+                            android:textSize="14sp"
                             android:textStyle="bold" />
 
                         <TextView
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="4dp"
-                            android:text="Jl. Umban Sari"
+                            android:layout_marginTop="2dp"
+                            android:text="Jl. HR Soebrantas, Panam"
                             android:textColor="#777B91"
-                            android:textSize="12sp" />
+                            android:textSize="11sp" />
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="6dp"
+                            android:layout_marginTop="4dp"
                             android:background="#FFF0F0"
                             android:paddingHorizontal="8dp"
-                            android:paddingVertical="4dp"
-                            android:text="Belum Ditangani"
+                            android:paddingVertical="3dp"
+                            android:text="Perlu Ditangani"
                             android:textColor="#D94C4C"
                             android:textSize="10sp" />
 
@@ -515,10 +534,10 @@
                     android:paddingVertical="8dp">
 
                     <ImageView
-                        android:layout_width="78dp"
-                        android:layout_height="78dp"
+                        android:layout_width="70dp"
+                        android:layout_height="70dp"
                         android:background="#E9ECF8"
-                        android:contentDescription="Foto laporan lampu jalan"
+                        android:contentDescription="Foto laporan fasilitas"
                         android:scaleType="centerCrop"
                         android:src="@drawable/splash" />
 
@@ -533,27 +552,27 @@
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:fontFamily="@font/fredoka"
-                            android:text="Lampu Kurang Terang"
+                            android:text="Lampu PJU Padam 3 Titik"
                             android:textColor="#202B5B"
-                            android:textSize="15sp"
+                            android:textSize="14sp"
                             android:textStyle="bold" />
 
                         <TextView
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="4dp"
-                            android:text="Jl. Umban Sari"
+                            android:layout_marginTop="2dp"
+                            android:text="Jl. Umban Sari, Rumbai"
                             android:textColor="#777B91"
-                            android:textSize="12sp" />
+                            android:textSize="11sp" />
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="6dp"
+                            android:layout_marginTop="4dp"
                             android:background="#FFF6E8"
                             android:paddingHorizontal="8dp"
-                            android:paddingVertical="4dp"
-                            android:text="Diproses"
+                            android:paddingVertical="3dp"
+                            android:text="Dalam Pengerjaan"
                             android:textColor="#D99522"
                             android:textSize="10sp" />
 
@@ -575,10 +594,10 @@
                     android:paddingVertical="8dp">
 
                     <ImageView
-                        android:layout_width="78dp"
-                        android:layout_height="78dp"
+                        android:layout_width="70dp"
+                        android:layout_height="70dp"
                         android:background="#E9ECF8"
-                        android:contentDescription="Foto laporan lampu jalan"
+                        android:contentDescription="Foto laporan fasilitas"
                         android:scaleType="centerCrop"
                         android:src="@drawable/splash" />
 
@@ -593,26 +612,26 @@
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:fontFamily="@font/fredoka"
-                            android:text="Lampu Jalan Tidak Tersedia"
+                            android:text="Cover Drainase Perbaikan"
                             android:textColor="#202B5B"
-                            android:textSize="15sp"
+                            android:textSize="14sp"
                             android:textStyle="bold" />
 
                         <TextView
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="4dp"
-                            android:text="Jl. Umban Sari"
+                            android:layout_marginTop="2dp"
+                            android:text="Jl. Arifin Ahmad"
                             android:textColor="#777B91"
-                            android:textSize="12sp" />
+                            android:textSize="11sp" />
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="6dp"
+                            android:layout_marginTop="4dp"
                             android:background="#EAF8EF"
                             android:paddingHorizontal="8dp"
-                            android:paddingVertical="4dp"
+                            android:paddingVertical="3dp"
                             android:text="Selesai"
                             android:textColor="#31965C"
                             android:textSize="10sp" />
@@ -626,7 +645,7 @@
             <!-- RUANG TAMBAHAN DI BAWAH -->
             <View
                 android:layout_width="match_parent"
-                android:layout_height="8dp" />
+                android:layout_height="12dp" />
 
         </LinearLayout>
 

@@ -1,13 +1,13 @@
 package com.example.lightcare.Profile
 
 import android.app.AlertDialog
+import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
-import android.widget.Toast
 import androidx.fragment.app.Fragment
 import com.example.lightcare.LoginActivity
 import com.example.lightcare.R
@@ -32,82 +32,75 @@ class ProfileFragment : Fragment() {
     ) {
         super.onViewCreated(view, savedInstanceState)
 
-        // Tampilkan nama pengguna yang tersimpan
         val sharedPref = requireContext()
-            .getSharedPreferences("user_pref", android.content.Context.MODE_PRIVATE)
+            .getSharedPreferences("user_pref", Context.MODE_PRIVATE)
 
         val username = sharedPref.getString(
             "username",
-            "Pengguna LightCare"
+            "Pengguna CityCare"
         )
 
         view.findViewById<TextView?>(R.id.txtProfileName)
             ?.text = username
 
-        // Notifikasi
         view.findViewById<View?>(R.id.btnNotification)
             ?.setOnClickListener {
                 AlertDialog.Builder(requireContext())
-                    .setTitle("Notifikasi")
+                    .setTitle("Notifikasi CityCare")
                     .setMessage("Belum ada notifikasi baru.")
                     .setPositiveButton("OK", null)
                     .show()
             }
 
-        // Informasi akun
         view.findViewById<View?>(R.id.menuAccount)
             ?.setOnClickListener {
                 AlertDialog.Builder(requireContext())
                     .setTitle("Informasi Akun")
-                    .setMessage("Nama pengguna: ${username ?: "Pengguna LightCare"}")
+                    .setMessage("Nama pengguna: ${username ?: "Pengguna CityCare"}")
                     .setPositiveButton("OK", null)
                     .show()
             }
 
-        // Panduan penggunaan
         view.findViewById<View?>(R.id.menuGuide)
             ?.setOnClickListener {
                 AlertDialog.Builder(requireContext())
-                    .setTitle("Panduan LightCare")
+                    .setTitle("Panduan CityCare")
                     .setMessage(
-                        "Gunakan menu Laporan untuk melihat laporan lampu jalan, " +
-                                "dan menu Statistik untuk melihat ringkasan laporan."
+                        "Gunakan menu Laporan untuk melihat laporan fasilitas umum (PJU, Jalan Berlubang, Rambu, Drainase), " +
+                                "dan menu Statistik untuk melihat ringkasan pengaduan kota."
                     )
                     .setPositiveButton("OK", null)
                     .show()
             }
 
-        // Bantuan
         view.findViewById<View?>(R.id.menuHelp)
             ?.setOnClickListener {
                 AlertDialog.Builder(requireContext())
-                    .setTitle("Bantuan")
+                    .setTitle("Bantuan CityCare")
                     .setMessage(
-                        "Jika menemukan lampu jalan bermasalah, " +
-                                "gunakan fitur laporan pada halaman Home."
+                        "Jika menemukan kerusakan fasilitas umum bermasalah, " +
+                                "gunakan fitur pelaporan pada halaman utama."
                     )
                     .setPositiveButton("OK", null)
                     .show()
             }
 
-        // Tentang aplikasi
         view.findViewById<View?>(R.id.menuAbout)
             ?.setOnClickListener {
                 AlertDialog.Builder(requireContext())
-                    .setTitle("Tentang LightCare")
+                    .setTitle("Tentang CityCare")
                     .setMessage(
-                        "LightCare membantu pengguna memantau " +
-                                "dan melaporkan kondisi lampu jalan."
+                        "CityCare adalah aplikasi civic utility modern berbasis Android " +
+                                "untuk melapor, memantau, dan mengelola perbaikan fasilitas publik di Kota Pekanbaru."
                     )
                     .setPositiveButton("OK", null)
                     .show()
             }
 
-        // Logout
         view.findViewById<View?>(R.id.btnLogout)
             ?.setOnClickListener {
                 AlertDialog.Builder(requireContext())
-                    .setTitle("Logout")
+                    .setTitle("Logout CityCare")
                     .setMessage("Yakin ingin keluar dari akun?")
                     .setNegativeButton("Batal", null)
                     .setPositiveButton("Logout") { _, _ ->

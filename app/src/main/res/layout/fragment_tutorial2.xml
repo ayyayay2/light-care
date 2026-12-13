@@ -16,12 +16,6 @@
         android:scaleType="fitXY"
         app:layout_constraintTop_toTopOf="parent" />
 
-    <!-- Logo LightCare -->
-
-    <!-- Judul -->
-
-    <!-- Deskripsi -->
-
     <ImageView
         android:id="@+id/imgLogo"
         android:layout_width="193dp"
@@ -40,7 +34,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="40dp"
         android:gravity="center"
-        android:text="Laporkan Lampu Bermasalah"
+        android:text="Laporkan Masalah Fasilitas"
         android:textColor="#303F82"
         android:textSize="22sp"
         android:textStyle="bold"
@@ -55,7 +49,7 @@
         android:layout_marginTop="14dp"
         android:layout_marginStart="32dp"
         android:layout_marginEnd="32dp"
-        android:text="Kirim laporan lokasi dan kondisi lampu jalan yang rusak atau mati."
+        android:text="Kirim laporan lokasi, kategori masalah, dan rincian kerusakan fasilitas jalan secara mudah."
         android:textColor="#777E96"
         android:textSize="14sp"
         android:gravity="center"

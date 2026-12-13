@@ -93,7 +93,7 @@
                     android:id="@+id/txtProfileName"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Pengguna LightCare"
+                    android:text="Pengguna CityCare"
                     android:textColor="#202B5B"
                     android:textSize="18sp"
                     android:textStyle="bold"
@@ -103,7 +103,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
-                    android:text="Anggota LightCare"
+                    android:text="Anggota CityCare"
                     android:textColor="#777B91"
                     android:textSize="13sp" />
             </LinearLayout>
@@ -214,7 +214,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="3dp"
-                    android:text="Cara membuat laporan lampu"
+                    android:text="Cara melapor fasilitas publik"
                     android:textColor="#85899E"
                     android:textSize="11sp" />
             </LinearLayout>
@@ -268,7 +268,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="3dp"
-                    android:text="Bantuan penggunaan LightCare"
+                    android:text="Bantuan penggunaan CityCare"
                     android:textColor="#85899E"
                     android:textSize="11sp" />
             </LinearLayout>
@@ -298,7 +298,7 @@
                 android:layout_height="42dp"
                 android:background="@drawable/bg_stat_icon"
                 android:gravity="center"
-                android:text="L"
+                android:text="C"
                 android:textColor="#4C5DB1"
                 android:textSize="20sp"
                 android:textStyle="bold"
@@ -314,7 +314,7 @@
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Tentang LightCare"
+                    android:text="Tentang CityCare"
                     android:textColor="#202B5B"
                     android:textSize="14sp"
                     android:textStyle="bold" />
