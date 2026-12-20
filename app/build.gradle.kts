@@ -1,4 +1,4 @@
-plugins {
+ plugins {
     alias(libs.plugins.android.application)
     id("com.google.devtools.ksp") version "2.3.12"
 }

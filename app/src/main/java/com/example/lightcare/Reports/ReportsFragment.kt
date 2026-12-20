@@ -1,5 +1,6 @@
 package com.example.lightcare.Reports
 
+import android.content.Intent
 import android.graphics.Color
 import android.os.Bundle
 import android.text.Editable
@@ -16,9 +17,9 @@ import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
+import com.example.lightcare.DetailActivity
 import com.example.lightcare.R
 import com.example.lightcare.data.CityCareDatabase
-import com.example.lightcare.data.entity.LaporanEntity
 import com.example.lightcare.databinding.FragmentReportsBinding
 import kotlinx.coroutines.launch
 
@@ -114,7 +115,7 @@ class ReportsFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
 
         reportAdapter = ReportAdapter(emptyList()) { report ->
-            showReportDetailDialog(report)
+            openDetailActivity(report)
         }
 
         binding.recyclerReports.layoutManager = LinearLayoutManager(requireContext())
@@ -233,97 +234,20 @@ class ReportsFragment : Fragment() {
         reportAdapter.updateData(filtered)
     }
 
-    private fun showReportDetailDialog(report: Report) {
-        val builder = AlertDialog.Builder(requireContext())
-        builder.setTitle("Detail Laporan CityCare")
-
-        val message = StringBuilder()
-            .append("📌 Judul: ").append(report.title).append("\n")
-            .append("🏷️ Kategori: ").append(report.category).append("\n")
-            .append("🆔 ID Aset: ").append(report.assetId).append("\n")
-            .append("📍 Lokasi: ").append(report.location).append("\n")
-            .append("⚠️ Urgensi: ").append(report.urgency).append(" | Kondisi: ").append(report.condition).append("\n")
-            .append("🔄 Status: ").append(report.status).append("\n\n")
-            .append("📝 Deskripsi:\n").append(report.description)
-
-        if (!report.officerNote.isNullOrEmpty()) {
-            message.append("\n\n👷 Catatan Petugas:\n").append(report.officerNote)
+    private fun openDetailActivity(report: Report) {
+        val intent = Intent(requireContext(), DetailActivity::class.java).apply {
+            putExtra("EXTRA_REPORT_ID", report.id ?: -1)
+            putExtra("EXTRA_TITLE", report.title)
+            putExtra("EXTRA_CATEGORY", report.category)
+            putExtra("EXTRA_ASSET_ID", report.assetId)
+            putExtra("EXTRA_LOCATION", report.location)
+            putExtra("EXTRA_CONDITION", report.condition)
+            putExtra("EXTRA_URGENCY", report.urgency)
+            putExtra("EXTRA_DESCRIPTION", report.description)
+            putExtra("EXTRA_STATUS", report.status)
+            putExtra("EXTRA_OFFICER_NOTE", report.officerNote)
         }
-
-        builder.setMessage(message.toString())
-
-        if (report.id != null) {
-            builder.setNeutralButton("Ubah Status") { _, _ ->
-                showUpdateStatusDialog(report)
-            }
-            builder.setNegativeButton("Hapus") { _, _ ->
-                confirmDeleteReport(report)
-            }
-        }
-
-        builder.setPositiveButton("Tutup", null)
-        builder.show()
-    }
-
-    private fun showUpdateStatusDialog(report: Report) {
-        val statuses = arrayOf("Perlu Ditangani", "Dalam Pengerjaan", "Selesai")
-        val builder = AlertDialog.Builder(requireContext())
-        builder.setTitle("Update Status Laporan #${report.id}")
-
-        builder.setItems(statuses) { _, which ->
-            val selectedStatus = statuses[which]
-            updateReportStatusInDb(report, selectedStatus)
-        }
-        builder.show()
-    }
-
-    private fun updateReportStatusInDb(report: Report, newStatus: String) {
-        if (report.id == null) return
-        val database = CityCareDatabase.getInstance(requireContext())
-
-        viewLifecycleOwner.lifecycleScope.launch {
-            try {
-                val existing = database.laporanDao().getById(report.id)
-                if (existing != null) {
-                    val updated = existing.copy(status = newStatus)
-                    database.laporanDao().update(updated)
-                    Toast.makeText(requireContext(), "Status diperbarui ke: $newStatus", Toast.LENGTH_SHORT).show()
-                    loadReports()
-                }
-            } catch (e: Exception) {
-                Toast.makeText(requireContext(), "Gagal update status: ${e.message}", Toast.LENGTH_SHORT).show()
-            }
-        }
-    }
-
-    private fun confirmDeleteReport(report: Report) {
-        if (report.id == null) return
-        AlertDialog.Builder(requireContext())
-            .setTitle("Hapus Laporan?")
-            .setMessage("Apakah Anda yakin ingin menghapus laporan #${report.id} ini?")
-            .setNegativeButton("Batal", null)
-            .setPositiveButton("Hapus") { _, _ ->
-                deleteReport(report)
-            }
-            .show()
-    }
-
-    private fun deleteReport(report: Report) {
-        if (report.id == null) return
-        val database = CityCareDatabase.getInstance(requireContext())
-
-        viewLifecycleOwner.lifecycleScope.launch {
-            try {
-                val existing = database.laporanDao().getById(report.id)
-                if (existing != null) {
-                    database.laporanDao().delete(existing)
-                    Toast.makeText(requireContext(), "Laporan berhasil dihapus", Toast.LENGTH_SHORT).show()
-                    loadReports()
-                }
-            } catch (e: Exception) {
-                Toast.makeText(requireContext(), "Gagal menghapus laporan: ${e.message}", Toast.LENGTH_LONG).show()
-            }
-        }
+        startActivity(intent)
     }
 
     private class ReportAdapter(
