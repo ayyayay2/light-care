@@ -1,18 +1,25 @@
 package com.example.lightcare
 
+import android.net.Uri
 import android.os.Bundle
+import android.view.View
 import android.widget.ArrayAdapter
 import android.widget.Button
 import android.widget.EditText
+import android.widget.ImageView
 import android.widget.Spinner
 import android.widget.Toast
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
 import com.example.lightcare.data.CityCareDatabase
 import com.example.lightcare.data.entity.LaporanEntity
+import com.google.android.material.button.MaterialButton
 import kotlinx.coroutines.launch
 
 class BuatLaporanActivity : AppCompatActivity() {
+
+    private var selectedFotoUri: String? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -24,8 +31,25 @@ class BuatLaporanActivity : AppCompatActivity() {
         val etIdAset = findViewById<EditText>(R.id.etIdAset)
         val etLokasi = findViewById<EditText>(R.id.etLokasi)
         val etDeskripsi = findViewById<EditText>(R.id.etDeskripsi)
+        val imgPreviewFoto = findViewById<ImageView>(R.id.imgPreviewFoto)
+        val btnPilihFoto = findViewById<MaterialButton>(R.id.btnPilihFoto)
         val btnSimpan = findViewById<Button>(R.id.btnSimpanLaporan)
         val btnKembali = findViewById<Button>(R.id.btnKembali)
+
+        val selectImageLauncher = registerForActivityResult(
+            ActivityResultContracts.GetContent()
+        ) { uri: Uri? ->
+            if (uri != null) {
+                selectedFotoUri = uri.toString()
+                imgPreviewFoto.setImageURI(uri)
+                imgPreviewFoto.visibility = View.VISIBLE
+                btnPilihFoto.text = "✓ Foto Terpilih (Ganti)"
+            }
+        }
+
+        btnPilihFoto.setOnClickListener {
+            selectImageLauncher.launch("image/*")
+        }
 
         val daftarKategori = listOf(
             "PJU / Lampu Jalan",
@@ -48,23 +72,20 @@ class BuatLaporanActivity : AppCompatActivity() {
             "Rendah"
         )
 
-        spKategori.adapter = ArrayAdapter(
-            this,
-            android.R.layout.simple_spinner_dropdown_item,
-            daftarKategori
-        )
+        val adapterKategori = ArrayAdapter(this, R.layout.spinner_item, daftarKategori).apply {
+            setDropDownViewResource(R.layout.spinner_dropdown_item)
+        }
+        spKategori.adapter = adapterKategori
 
-        spKondisi.adapter = ArrayAdapter(
-            this,
-            android.R.layout.simple_spinner_dropdown_item,
-            daftarKondisi
-        )
+        val adapterKondisi = ArrayAdapter(this, R.layout.spinner_item, daftarKondisi).apply {
+            setDropDownViewResource(R.layout.spinner_dropdown_item)
+        }
+        spKondisi.adapter = adapterKondisi
 
-        spTingkat.adapter = ArrayAdapter(
-            this,
-            android.R.layout.simple_spinner_dropdown_item,
-            daftarTingkat
-        )
+        val adapterTingkat = ArrayAdapter(this, R.layout.spinner_item, daftarTingkat).apply {
+            setDropDownViewResource(R.layout.spinner_dropdown_item)
+        }
+        spTingkat.adapter = adapterTingkat
 
         btnKembali.setOnClickListener {
             finish()
@@ -98,7 +119,8 @@ class BuatLaporanActivity : AppCompatActivity() {
                 kondisi = kondisiTerpilih,
                 tingkat = tingkatTerpilih,
                 deskripsi = deskripsi,
-                status = "Perlu Ditangani"
+                status = "Perlu Ditangani",
+                fotoUri = selectedFotoUri
             )
 
             val database = CityCareDatabase.getInstance(this)

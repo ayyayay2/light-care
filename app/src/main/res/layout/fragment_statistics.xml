@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -28,7 +29,7 @@
                 android:layout_centerVertical="true"
                 android:padding="6dp"
                 android:src="@drawable/arrow_back"
-                android:tint="#4C5DB1"
+                app:tint="#4C5DB1"
                 android:contentDescription="Kembali" />
 
             <TextView
@@ -37,7 +38,7 @@
                 android:layout_toEndOf="@id/btnBack"
                 android:layout_centerVertical="true"
                 android:layout_marginStart="8dp"
-                android:text="Statistik"
+                android:text="Statistik CityCare"
                 android:textColor="#4C5DB1"
                 android:textSize="20sp"
                 android:fontFamily="@font/fredoka"
@@ -51,7 +52,7 @@
                 android:layout_centerVertical="true"
                 android:padding="5dp"
                 android:src="@drawable/notification"
-                android:tint="#4C5DB1"
+                app:tint="#4C5DB1"
                 android:contentDescription="Notifikasi" />
         </RelativeLayout>
 
@@ -128,7 +129,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Total Laporan"
+                    android:text="Total Pengaduan Kota"
                     android:textColor="#4C5DB1"
                     android:textSize="13sp"
                     android:fontFamily="@font/fredoka" />
@@ -144,10 +145,11 @@
                     android:fontFamily="@font/fredoka" />
 
                 <TextView
+                    android:id="@+id/txtStatGrowth"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="3dp"
-                    android:text="↑  12% dari minggu lalu"
+                    android:text="↑  12% dari periode sebelumnya"
                     android:textColor="#159B79"
                     android:textSize="10sp" />
             </LinearLayout>
@@ -163,7 +165,7 @@
                 android:fontFamily="sans" />
         </LinearLayout>
 
-        <!-- Kondisi penerangan -->
+        <!-- Kategori Kerusakan -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -176,7 +178,7 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Kondisi Penerangan"
+                android:text="Persentase Kategori Fasilitas"
                 android:textColor="#4C5DB1"
                 android:textSize="13sp"
                 android:fontFamily="@font/fredoka"
@@ -190,8 +192,8 @@
                 android:orientation="horizontal">
 
                 <FrameLayout
-                    android:layout_width="112dp"
-                    android:layout_height="112dp">
+                    android:layout_width="100dp"
+                    android:layout_height="100dp">
 
                     <View
                         android:layout_width="match_parent"
@@ -199,8 +201,8 @@
                         android:background="@drawable/bg_stat_donut" />
 
                     <View
-                        android:layout_width="48dp"
-                        android:layout_height="48dp"
+                        android:layout_width="42dp"
+                        android:layout_height="42dp"
                         android:layout_gravity="center"
                         android:background="@drawable/bg_stat_donut_center" />
                 </FrameLayout>
@@ -208,40 +210,44 @@
                 <LinearLayout
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="8dp"
+                    android:layout_marginStart="12dp"
                     android:layout_weight="1"
                     android:orientation="vertical">
 
                     <TextView
+                        android:id="@+id/txtKatJalanPct"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="🔴  Lampu mati/rusak     37%"
+                        android:text="🔴  Jalan Berlubang: 38%"
                         android:textColor="#5262B3"
-                        android:textSize="9sp"
-                        android:paddingBottom="9dp" />
+                        android:textSize="10sp"
+                        android:paddingBottom="6dp" />
 
                     <TextView
+                        android:id="@+id/txtKatPJUPct"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="🟠  Penerangan kurang   34%"
+                        android:text="🟠  PJU / Lampu Jalan: 31%"
                         android:textColor="#5262B3"
-                        android:textSize="9sp"
-                        android:paddingBottom="9dp" />
+                        android:textSize="10sp"
+                        android:paddingBottom="6dp" />
 
                     <TextView
+                        android:id="@+id/txtKatRambuPct"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="🟣  Tidak tersedia          19%"
+                        android:text="🟣  Rambu &amp; Drainase: 19%"
                         android:textColor="#5262B3"
-                        android:textSize="9sp"
-                        android:paddingBottom="9dp" />
+                        android:textSize="10sp"
+                        android:paddingBottom="6dp" />
 
                     <TextView
+                        android:id="@+id/txtKatLainPct"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="🟢  Baik                         10%"
+                        android:text="🟢  Fasilitas Lainnya: 12%"
                         android:textColor="#5262B3"
-                        android:textSize="9sp" />
+                        android:textSize="10sp" />
                 </LinearLayout>
             </LinearLayout>
         </LinearLayout>
@@ -259,13 +265,14 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Prioritas Penanganan"
+                android:text="Tingkat Urgensi Penanganan"
                 android:textColor="#4C5DB1"
                 android:textSize="13sp"
                 android:fontFamily="@font/fredoka"
                 android:textStyle="bold" />
 
             <TextView
+                android:id="@+id/txtUrgensiTinggiLabel"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dp"
@@ -274,9 +281,10 @@
                 android:textSize="11sp" />
 
             <ProgressBar
+                android:id="@+id/progressUrgensiTinggi"
                 style="?android:attr/progressBarStyleHorizontal"
                 android:layout_width="match_parent"
-                android:layout_height="16dp"
+                android:layout_height="14dp"
                 android:layout_marginTop="4dp"
                 android:max="100"
                 android:progress="47"
@@ -284,17 +292,19 @@
                 android:progressBackgroundTint="#E7ECFF" />
 
             <TextView
+                android:id="@+id/txtUrgensiSedangLabel"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
-                android:text="Tinggi                                     34% (11)"
+                android:text="Sedang                                    34% (11)"
                 android:textColor="#4C5DB1"
                 android:textSize="11sp" />
 
             <ProgressBar
+                android:id="@+id/progressUrgensiSedang"
                 style="?android:attr/progressBarStyleHorizontal"
                 android:layout_width="match_parent"
-                android:layout_height="16dp"
+                android:layout_height="14dp"
                 android:layout_marginTop="4dp"
                 android:max="100"
                 android:progress="34"
@@ -302,17 +312,19 @@
                 android:progressBackgroundTint="#E7ECFF" />
 
             <TextView
+                android:id="@+id/txtUrgensiRendahLabel"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
-                android:text="Tinggi                                     19% (6)"
+                android:text="Rendah                                   19% (6)"
                 android:textColor="#4C5DB1"
                 android:textSize="11sp" />
 
             <ProgressBar
+                android:id="@+id/progressUrgensiRendah"
                 style="?android:attr/progressBarStyleHorizontal"
                 android:layout_width="match_parent"
-                android:layout_height="16dp"
+                android:layout_height="14dp"
                 android:layout_marginTop="4dp"
                 android:max="100"
                 android:progress="19"
@@ -333,33 +345,36 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Lokasi dengan Laporan Terbanyak"
+                android:text="Wilayah Laporan Terbanyak"
                 android:textColor="#4C5DB1"
                 android:textSize="12sp"
                 android:fontFamily="@font/fredoka"
                 android:textStyle="bold" />
 
             <TextView
+                android:id="@+id/txtLoc1"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dp"
-                android:text="🔵   Jl. S.M Amin                         6 laporan"
+                android:text="🔵   Jl. HR Soebrantas, Panam           8 laporan"
                 android:textColor="#5262B3"
                 android:textSize="10sp"
-                android:paddingBottom="9dp" />
+                android:paddingBottom="8dp" />
 
             <TextView
+                android:id="@+id/txtLoc2"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="🔵   Jl. Kaharuddin Nasution          5 laporan"
+                android:text="🔵   Jl. Umban Sari, Rumbai              6 laporan"
                 android:textColor="#5262B3"
                 android:textSize="10sp"
-                android:paddingBottom="9dp" />
+                android:paddingBottom="8dp" />
 
             <TextView
+                android:id="@+id/txtLoc3"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="🔵   Jl. Garuda Sakti                    4 laporan"
+                android:text="🔵   Jl. Soekarno Hatta                     5 laporan"
                 android:textColor="#5262B3"
                 android:textSize="10sp" />
         </LinearLayout>

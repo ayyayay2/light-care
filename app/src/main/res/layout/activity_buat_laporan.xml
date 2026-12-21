@@ -52,10 +52,10 @@
         <Spinner
             android:id="@+id/spKategori"
             android:layout_width="match_parent"
-            android:layout_height="48dp"
+            android:layout_height="50dp"
             android:layout_marginTop="8dp"
-            android:background="#FFFFFF"
-            android:padding="10dp" />
+            android:background="@drawable/bg_input_lightcare"
+            android:padding="12dp" />
 
         <!-- ID Aset -->
         <TextView
@@ -70,12 +70,15 @@
         <EditText
             android:id="@+id/etIdAset"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="50dp"
             android:layout_marginTop="8dp"
-            android:background="#FFFFFF"
+            android:background="@drawable/bg_input_lightcare"
+            android:fontFamily="@font/fredoka"
             android:hint="Contoh: PJU-102 / JL-04"
             android:inputType="textCapCharacters"
-            android:padding="14dp"
+            android:paddingHorizontal="14dp"
+            android:textColor="#101828"
+            android:textColorHint="#98A2B3"
             android:textSize="14sp" />
 
         <!-- Lokasi -->
@@ -91,12 +94,15 @@
         <EditText
             android:id="@+id/etLokasi"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="50dp"
             android:layout_marginTop="8dp"
-            android:background="#FFFFFF"
+            android:background="@drawable/bg_input_lightcare"
+            android:fontFamily="@font/fredoka"
             android:hint="Contoh: Jl. HR Soebrantas, Panam"
             android:inputType="textCapSentences"
-            android:padding="14dp"
+            android:paddingHorizontal="14dp"
+            android:textColor="#101828"
+            android:textColorHint="#98A2B3"
             android:textSize="14sp" />
 
         <!-- Kondisi & Tingkat Urgensi -->
@@ -126,10 +132,10 @@
                 <Spinner
                     android:id="@+id/spKondisi"
                     android:layout_width="match_parent"
-                    android:layout_height="48dp"
+                    android:layout_height="50dp"
                     android:layout_marginTop="6dp"
-                    android:background="#FFFFFF"
-                    android:padding="8dp" />
+                    android:background="@drawable/bg_input_lightcare"
+                    android:padding="10dp" />
 
             </LinearLayout>
 
@@ -152,10 +158,10 @@
                 <Spinner
                     android:id="@+id/spTingkat"
                     android:layout_width="match_parent"
-                    android:layout_height="48dp"
+                    android:layout_height="50dp"
                     android:layout_marginTop="6dp"
-                    android:background="#FFFFFF"
-                    android:padding="8dp" />
+                    android:background="@drawable/bg_input_lightcare"
+                    android:padding="10dp" />
 
             </LinearLayout>
 
@@ -176,12 +182,47 @@
             android:layout_width="match_parent"
             android:layout_height="100dp"
             android:layout_marginTop="8dp"
-            android:background="#FFFFFF"
+            android:background="@drawable/bg_input_lightcare"
+            android:fontFamily="@font/fredoka"
             android:gravity="top"
             android:hint="Jelaskan rincian kondisi kerusakan di lokasi..."
             android:inputType="textCapSentences|textMultiLine"
             android:padding="14dp"
+            android:textColor="#101828"
+            android:textColorHint="#98A2B3"
             android:textSize="14sp" />
+
+        <!-- Unggah Foto Kerusakan -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:fontFamily="@font/fredoka"
+            android:text="Foto Bukti Kerusakan (Opsional)"
+            android:textColor="#202B5B"
+            android:textStyle="bold" />
+
+        <ImageView
+            android:id="@+id/imgPreviewFoto"
+            android:layout_width="match_parent"
+            android:layout_height="180dp"
+            android:layout_marginTop="8dp"
+            android:background="#EAEFFC"
+            android:scaleType="centerCrop"
+            android:visibility="gone"
+            android:contentDescription="Preview Foto Kerusakan" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnPilihFoto"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="8dp"
+            android:fontFamily="@font/fredoka"
+            android:text="📷 + Unggah Foto Kerusakan"
+            android:textAllCaps="false"
+            android:textColor="#5262B3"
+            app:backgroundTint="#EEF0FC"
+            app:cornerRadius="10dp" />
 
         <!-- Tombol Kirim -->
         <com.google.android.material.button.MaterialButton

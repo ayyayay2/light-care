@@ -63,14 +63,17 @@
         <EditText
             android:id="@+id/etSearchLocation"
             android:layout_width="match_parent"
-            android:layout_height="44dp"
-            android:background="#FFFFFF"
+            android:layout_height="46dp"
+            android:background="@drawable/bg_input_lightcare"
             android:drawableStart="@android:drawable/ic_menu_search"
             android:drawablePadding="8dp"
+            android:fontFamily="@font/fredoka"
             android:hint="Cari lokasi (cth: Panam, Rumbai, Sukajadi)..."
             android:imeOptions="actionSearch"
             android:inputType="text"
-            android:paddingHorizontal="12dp"
+            android:paddingHorizontal="14dp"
+            android:textColor="#101828"
+            android:textColorHint="#98A2B3"
             android:textSize="13sp" />
 
     </LinearLayout>
